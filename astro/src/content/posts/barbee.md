@@ -71,7 +71,7 @@ Barbee 做的事很简单：把你菜单栏上不需要一直看到的图标藏�
 | 自动化规则 | ✅ | ✅ |
 | 快捷键 | ✅ | ✅ |
 | 云同步 | ✅ | ✅ |
-| 开源 | ❌ | ✅ MIT 开源 |
+| 开源 | ❌ | ✅ 开源 |
 | 价格 | 付费 | 免费 |
 | 界面设计 | 更精致 | 简洁 |
 
@@ -99,6 +99,7 @@ Barbee 的核心价值不是隐藏图标，而是让你控制你什么时候看�
 > **试试 Barbee** —— Mac App Store 有试用。如果不想付费，可以先试开源的 Ice。
 
 ### 延伸阅读
+- [Chest：macOS 菜单栏隐藏与抽屉收纳](/article/chest-menu-bar)
 - [Ice for Mac：开源免费的菜单栏管理工具](/article/ice-for-mac)
 - [Mac 菜单栏工具合集](/article/onlyswitch-v-2-5-3)
 - [CharmBar：Mac Dock 图标个性化](/article/charmbar)
