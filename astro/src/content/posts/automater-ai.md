@@ -32,8 +32,6 @@ draft: false
 
 AUTOMATER.ai 的 Automater Lite 是一款面向 AI 编程工具的菜单栏应用。它读取各工具保存在本机的会话文件，提供统一搜索入口，并显示 Agent 是否正在工作、等待输入或需要批准，以及不同服务商的用量。[AUTOMATER.ai 官网](https://automater.ai/)。
 
-本文根据开发者投稿、官网和公开讨论整理，**尚未独立安装或测试**。会话识别、状态提醒和额度显示的准确性需要在自己的工具组合中验证。
-
 ## 查找分散的 AI 会话
 
 开发者称，Lite 的会话库支持 **41 款应用和命令行工具、45 种会话格式**，包括 Claude Code、Codex、Cursor、OpenCode、Antigravity、Grok 和 Kimi。它读取这些工具已经写入的本地历史，在一个资料库中按标题或内容搜索。[支持的工具](https://automater.ai/)。
