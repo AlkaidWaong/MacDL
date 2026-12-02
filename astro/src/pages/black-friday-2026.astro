@@ -713,6 +713,22 @@ const sections: Section[] = [
   }
 ];
 
+// 截止日期未注明时区的优惠，在截止日次日保留为待确认。
+const status = (deal: Deal): "active" | "uncertain" | "expired" => {
+  if (deal.name === "GameRex") return "active";
+  const dates = [...deal.dates.matchAll(/(\d{1,2})\.(\d{1,2})/g)];
+  const last = dates.at(-1);
+  if (!last) return "uncertain";
+  const end = Number(last[1]) * 100 + Number(last[2]);
+  if (end === 1201) return "uncertain";
+  return end < 1201 ? "expired" : "active";
+};
+const groupedSections = (state: ReturnType<typeof status>) => sections
+  .map((section) => ({ ...section, deals: section.deals.filter((deal) => status(deal) === state) }))
+  .filter((section) => section.deals.length > 0);
+const activeSections = groupedSections("active");
+const uncertainSections = groupedSections("uncertain");
+const expiredSections = groupedSections("expired");
 const total = sections.reduce((sum, section) => sum + section.deals.length, 0);
 
 const submitHref = `mailto:alkaid.waong@foxmail.com?subject=${encodeURIComponent(
@@ -757,7 +773,7 @@ const structuredData = {
           <a class="bf-hero__submit" href="#submit">你是开发者？提交你的黑五折扣 →</a>
         </p>
         <div class="bf-hero__meta">
-          <span>最后整理：2026.11.29</span>
+          <span>按已收录的截止日期整理：2026.12.02 09:30（北京时间）</span>
           <span>共 {total} 个折扣</span>
           <span>
             来源：
@@ -784,8 +800,8 @@ const structuredData = {
 
       <aside class="bf-note">
         <strong>购买前请核对。</strong>
-        折扣、优惠码和起止日期由开发者自行提交，本站没有逐个下单验证。部分活动要等到 11 月下旬才生效，
-        价格、可用地区和授权方式以官网结账页为准。上游清单中含少量赞助条目，本页只按折扣力度和授权类型筛选，未收取费用。
+        折扣、优惠码和起止日期由开发者自行提交，本站没有逐个下单验证。截止日未注明时区的优惠可能提前结束或延长；
+        价格、优惠码、可用地区和授权方式以官网结账页为准。上游清单中含少量赞助条目，本页只按折扣力度和授权类型筛选，未收取费用。
       </aside>
 
       <p class="bf-picked">
@@ -798,16 +814,28 @@ const structuredData = {
       </p>
 
       <nav class="bf-toc" aria-label="折扣分类">
-        {sections.map((section) => (
+        {activeSections.map((section) => (
           <a href={`#${section.id}`}>
             {section.title}
             <span>{section.deals.length}</span>
           </a>
         ))}
+        <a href="#uncertain">截止待确认 <span>{uncertainSections.reduce((sum, section) => sum + section.deals.length, 0)}</span></a>
+        <a href="#expired">已结束 <span>{expiredSections.reduce((sum, section) => sum + section.deals.length, 0)}</span></a>
       </nav>
 
-      {sections.map((section) => (
-        <section class="bf-section" id={section.id}>
+      {[
+        { state: "active", title: "按日期仍在优惠", sections: activeSections },
+        { state: "uncertain", title: "截止时间待确认", sections: uncertainSections },
+        { state: "expired", title: "已结束的优惠", sections: expiredSections }
+      ].map((group) => (
+        <div id={group.state === "active" ? undefined : group.state}>
+          <h2>{group.title}</h2>
+          {group.state === "active" ? <p>按已收录日期尚未到期，实际优惠请在结账前核对。</p> : null}
+          {group.state === "uncertain" ? <p>以下优惠标注于 12 月 1 日结束，但未注明时区，是否仍可使用请向商家确认。</p> : null}
+          {group.state === "expired" ? <p>以下优惠已超过所列截止日期，保留供参考。</p> : null}
+          {group.sections.map((section) => (
+        <section class="bf-section" id={group.state === "active" || (group.state === "uncertain" && !activeSections.some((item) => item.id === section.id)) || (group.state === "expired" && !activeSections.some((item) => item.id === section.id) && !uncertainSections.some((item) => item.id === section.id)) ? section.id : undefined}>
           <div class="bf-section__head">
             <h2>{section.title}</h2>
             {section.note ? <p>{section.note}</p> : null}
@@ -816,13 +844,13 @@ const structuredData = {
             {section.deals.map((deal) => (
               <article class="bf-card">
                 <div class="bf-card__top">
-                  <span class={`bf-off ${deal.life ? "bf-off--life" : ""}`}>{deal.off}</span>
+                  <span class={`bf-off ${deal.life ? "bf-off--life" : ""}`}>{group.state === "expired" ? "已结束 · " : group.state === "uncertain" ? "待确认 · " : ""}{deal.off}</span>
                   {deal.life ? <span class="bf-tag">终身授权</span> : null}
                 </div>
                 <h3 class="bf-card__name">{deal.name}</h3>
                 <p class="bf-card__type">{deal.type}</p>
                 <p class="bf-card__desc">{deal.desc}</p>
-                {(typeof deal.code === "string" ? [{ label: "优惠码", value: deal.code }] : deal.code ?? []).map(({ label, value }) => (
+                {group.state !== "expired" ? (typeof deal.code === "string" ? [{ label: "优惠码", value: deal.code }] : deal.code ?? []).map(({ label, value }) => (
                   <div class="bf-code-row">
                     <div class="bf-code-box">
                       <span class="bf-code-label">{label}</span>
@@ -836,9 +864,9 @@ const structuredData = {
                       <span class="bf-copy__text">复制</span>
                     </button>
                   </div>
-                ))}
-                <a class="bf-review" href={deal.url} target="_blank" rel="nofollow noopener noreferrer" aria-label={`优惠购买 ${deal.name}`}>
-                  优惠购买 →
+                )) : null}
+                <a class="bf-review" href={deal.url} target="_blank" rel="nofollow noopener noreferrer" aria-label={`${group.state === "expired" ? "访问官网" : "查看优惠"} ${deal.name}`}>
+                  {group.state === "expired" ? "访问官网 →" : "查看优惠 →"}
                 </a>
                 <div class="bf-card__foot">
                   {deal.price ? <span class="bf-price">{deal.price}</span> : null}
@@ -853,6 +881,8 @@ const structuredData = {
             ))}
           </div>
         </section>
+          ))}
+        </div>
       ))}
 
       <footer class="bf-foot">
