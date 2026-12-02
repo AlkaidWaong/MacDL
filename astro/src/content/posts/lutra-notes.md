@@ -2,6 +2,8 @@
 urlSlug: "lutra-notes"
 title: "Lutra 体验：一款带模板管理的 Mac Markdown 编辑器"
 date: "2026-11-28"
+featured: true
+featuredRank: 3
 description: "Lutra 是一款 Mac Markdown 编辑器。它把笔记保存为本地文件，提供接近系统备忘录的编辑体验，也能用模板新建日记和周报。"
 quickTake: "如果你喜欢 macOS 自带备忘录的写作体验，又希望把笔记留在自己的文件夹里，可以试试 Lutra。"
 platform: "macOS 15 或更新版本"
