@@ -2,7 +2,7 @@
 urlSlug: "maccy"
 title: "Maccy 体验：开源免费的 Mac 剪贴板管理器，No Fluff 的键盘流首选"
 date: "2024-12-23"
-updatedAt: "2026-06-26"
+updatedAt: "2026-12-16"
 description: "Maccy 是一款专为 macOS 设计的开源剪贴板管理器。MIT 开源免费，极致轻量，键盘优先操作。官网定位：No fluff, Lightweight, Native, Secure。"
 quickTake: "Maccy 官网用一句话定位自己：No fluff. Lightweight. Open source. 它是那种装上之后几乎感觉不到存在的工具——不到一秒就能搜索整个剪贴板历史，纯键盘操作，完全本地存储。"
 bestFor:
@@ -20,7 +20,7 @@ faqs:
   - question: "Maccy 支持图片吗？"
     answer: "支持。Maccy 能管理文本、图片和文件等多种格式的剪贴板历史。"
   - question: "Maccy 系统要求？"
-    answer: "macOS Sonoma 14 及以上。在 Mac App Store 免费下载。"
+    answer: "macOS Sonoma 14 及以上。GitHub 提供免费版本，Mac App Store 版在美国区标价 9.99 美元。"
 categories:
   - "效率工具"
 tags:
@@ -38,9 +38,9 @@ Maccy 官网用一句话定位自己：**「No fluff. Lightweight. Open source.�
 
 如果你只需要做一件事——记住你复制过的所有内容，然后快速找到并粘贴——Maccy 可能是 Mac 上最扎实的选择。
 
-**版本：2.3.0** | **价格：免费（MIT 开源）** | **系统：macOS Sonoma 14+**
+**版本：2.3.0** | **价格：GitHub 免费下载（MIT 开源），美国 Mac App Store 版 9.99 美元** | **系统：macOS Sonoma 14+**
 
-**下载：**[Mac App Store](https://apps.apple.com/app/maccy) | **GitHub：**[p0deje/Maccy](https://github.com/p0deje/Maccy)
+**下载：**[Mac App Store](https://apps.apple.com/us/app/maccy/id1527619437?mt=12) | **GitHub：**[p0deje/Maccy](https://github.com/p0deje/Maccy)
 
 ---
 
@@ -112,7 +112,7 @@ Maccy 最难得的地方，是它在「免费」和「好用」之间没有妥�
 
 如果你对剪贴板管理器的需求就是「记住我复制过什么，然后让我快速找到它」，Maccy 够了。
 
-> **试试 Maccy** —— 免费开源，Mac App Store 直接下。装一个试两天，如果发现功能不够，再换 CleanClip 或 PasteNow 也不亏。
+> **试试 Maccy** —— 可以从 GitHub 免费下载，也可以购买 Mac App Store 版支持开发。装一个试两天，如果发现功能不够，再换 CleanClip 或 PasteNow 也不亏。
 
 ### 延伸阅读
 - [Mac 剪贴板管理工具横评](/article/mac-clipboard-tools-comparison)
@@ -121,3 +121,5 @@ Maccy 最难得的地方，是它在「免费」和「好用」之间没有妥�
 - [Pastebot 详细体验](/article/pastebot-for-mac)
 
 *最后更新：2026-06-26*
+
+延伸阅读：[Spotlight、Maccy 和 Raycast 怎么选](/article/mac-clipboard-launcher-2026)。
