@@ -2,13 +2,13 @@
 urlSlug: "notchnook-for-mac"
 title: "NotchNook for Mac：把刘海变成音乐、日历、文件与 AI 工具入口"
 date: "2026-11-04"
-updatedAt: "2026-11-04"
+updatedAt: "2026-12-20"
 description: "NotchNook 是一款 Mac 刘海工具，把屏幕顶部变成音乐、日历、文件托盘、提词器、AI 智能体和实时活动入口，并提供 Pro 与 Classic 两个版本。"
 quickTake: "NotchNook 适合希望在 Mac 屏幕顶部快速查看媒体、日程、文件和常用工具的用户；Pro 功能更多，Classic 则兼容 Intel Mac。"
 bestFor:
   - "想利用 MacBook 刘海区域集中常用工具的用户"
   - "需要音乐、日历、文件托盘和剪贴板历史的用户"
-  - "使用 Claude Code、Codex 或 Copilot 的 Apple 芯片 Mac 用户"
+  - "使用 Claude Code 或 Codex 的 Apple 芯片 Mac 用户"
 officialUrl: "https://getnotchnook.com/zh-hans/"
 faqs:
   - question: "NotchNook 是什么？"
@@ -18,7 +18,7 @@ faqs:
   - question: "NotchNook 需要带刘海的 Mac 吗？"
     answer: "不需要。在没有刘海的屏幕上，NotchNook 会用屏幕顶部的细长把手打开相同的 Nook，多显示器也可分别使用"
   - question: "NotchNook 免费吗？"
-    answer: "NotchNook 是付费软件，所有功能可免费试用 48 小时，无需绑定银行卡。Pro 为 19 美元买断或每月 3 美元，Classic 为 15 美元买断或每月 2 美元"
+    answer: "NotchNook 是付费软件，所有功能可免费试用 48 小时，无需绑定银行卡。提供买断和月订阅，价格以官网结账页为准"
   - question: "Intel Mac 可以使用 NotchNook 吗？"
     answer: "可以使用 NotchNook Classic。NotchNook Pro 需要 Apple 芯片，两个版本都需要 macOS 14.6 或更高版本"
 categories:
@@ -39,21 +39,23 @@ socialImage: "/media/notchnook-for-mac/hero.jpg"
 
 NotchNook 是 lo.cafe 开发的 Mac 刘海工具，它在摄像头下方提供一个可展开的 Nook，用于集中显示音乐、日历、文件、待办事项、计时器和其他工具
 
+本文收到 lo.cafe 的开发者自荐后更新。正在编辑文档时，可以从顶部看下一场会议、控制音乐，把临时要用的截图放进托盘；文件和日程都有明确位置，适合频繁在几件小事之间切换的人。
+
 目前官方同时提供 NotchNook Pro 和 NotchNook Classic。Pro 是新的 2.0 版本，Classic 是持续更新的 1.x 版本，两者使用独立许可证
 
 ## 版本、价格与系统要求
 
 | 项目 | NotchNook Pro | NotchNook Classic |
 | --- | --- | --- |
-| 当前版本 | 2.0 | 1.6.14 |
-| 终身许可 | 19 美元 | 15 美元 |
+| 版本系列 | 2.x | 1.x |
+| 终身许可 | 常规 19 美元 | 15 美元 |
 | 按月订阅 | 3 美元/月 | 2 美元/月 |
 | 试用 | 48 小时，无需绑卡 | 48 小时，无需绑卡 |
 | 系统 | macOS 14.6 或更高 | macOS 14.6 或更高 |
 | 芯片 | Apple Silicon | Apple Silicon 与 Intel |
 | 授权设备 | 最多 2 台 Mac | 最多 2 台 Mac |
 
-> 价格、版本和兼容性信息核对截至 2026 年 11 月 4 日，当前信息见 [NotchNook 官网](https://getnotchnook.com/zh-hans/)、[下载页](https://getnotchnook.com/zh-hans/download) 和 [更新日志](https://getnotchnook.com/zh-hans/changelog)
+> 官网于 2026 年 12 月 20 日显示 Pro 圣诞买断价为 ¥99，活动截至 12 月 31 日。价格和版本可能变化，以 [NotchNook 官网](https://lo.cafe/zh-hans/notchnook/)及结账页为准。
 
 ## Nook 与小组件
 
@@ -69,15 +71,17 @@ NotchNook Pro 可在 Nook 中排列最多 13 个小组件，官方列出的功�
 
 NotchNook Pro 还能把媒体文件转换为 `MP4`、`GIF`、`M4A`、`MP3` 或 `WAV`。Pocket 则用于在工作过程中暂存文件，需要时再拖到目标位置
 
+例如整理投稿时，可以先把开发者给的截图拖进托盘，写完文章再拖到编辑器或发送窗口。托盘适合短暂周转，整理好的原始素材仍需要放回自己的项目文件夹。
+
 ![NotchNook Pro 文件托盘可转换 MP4、GIF、M4A、MP3 和 WAV](/media/notchnook-for-mac/files-tray.webp)
 
 ## AI 智能体
 
-NotchNook Pro 可以在刘海区域显示 Claude Code、Codex 和 Copilot 等 AI 编程智能体的状态，并在这里查看或批准命令
+NotchNook Pro 可以在刘海区域显示 Claude Code 和 Codex 会话，并在这里查看操作请求、批准命令或回答问题。假设编辑器里正对照代码修改界面，智能体突然请求运行命令，可以先在顶部看清请求及其上下文，再决定是否批准。任务结束后，仍需回到编辑器检查修改和运行必要的验证。[开发者使用指南](https://lo.cafe/guides/notchnook-pro-ai-agents/)。
 
 这项功能需要 NotchNook Pro，Classic 不包含 AI 智能体、终端和相关用量界面
 
-![NotchNook Pro 显示 Claude、Codex 和 Copilot 的状态](/media/notchnook-for-mac/ai-agents.webp)
+![NotchNook Pro 的 AI 智能体界面](/media/notchnook-for-mac/ai-agents.webp)
 
 ## 提词器与实时活动
 

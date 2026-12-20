@@ -1,0 +1,11 @@
+[
+  {
+    "name": "MacAppHQ 样本｜固定回复",
+    "text": "收到，我会在下一个工作日更新进度。",
+    "keyword": ";;maq"
+  },
+  {
+    "name": "MacAppHQ 样本｜工单回复",
+    "text": "{argument name=\"姓名\"}，你好！\n\n已收到工单 {argument name=\"工单号\"}。\n我会把处理进度更新在 {argument name=\"工单号\"} 下。"
+  }
+]

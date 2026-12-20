@@ -1,0 +1,9 @@
+matches:
+  - trigger: ":maq"
+    replace: "收到，我会在下一个工作日更新进度。"
+  - trigger: ":mareply"
+    form: |-
+      [[customer]]，你好！
+
+      已收到工单 [[ticket]]。
+      我会把处理进度更新在 [[ticket]] 下。
