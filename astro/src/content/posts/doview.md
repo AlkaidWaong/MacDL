@@ -6,6 +6,7 @@ description: "DoView 是免费的本地阅读器，可直接打开 ZIP、CBZ 和
 quickTake: "适合把漫画和图集按压缩包归档的人。打开文件即可阅读，读长条漫画和跨页画面时也能切换阅读方式。"
 price: "免费，无需订阅"
 platform: "macOS 13.5 及以上，支持 Apple 芯片和 Intel"
+heroImage: "/media/doview/hero.jpg"
 officialUrl: "https://github.com/DoView1/DoView-release"
 sources:
   - name: "DoView 项目主页"
