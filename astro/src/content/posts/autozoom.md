@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "autozoom"
 title: "【开发者自荐】AutoZoom：自动跟随鼠标缩放的录屏与视频编辑工具"
 date: "2026-12-02"

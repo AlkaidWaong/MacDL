@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "oh-my-notes"
 title: "【开发者自荐】Oh My Notes：放在 Mac 屏幕上的今日便签与提醒"
 date: "2026-12-01"

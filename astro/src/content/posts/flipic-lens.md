@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "flipic-lens"
 title: "【开发者自荐】Flipic Lens：用方向键浏览 RAW 和筛选照片的 Mac 看图工具"
 date: "2026-12-02"

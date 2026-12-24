@@ -1,0 +1,156 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft && data.developerSubmitted))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title, "zh-Hans-CN"));
+
+const grouped = new Map<string, typeof posts>();
+for (const post of posts) {
+  const category = post.data.categories[0] || "其他";
+  const items = grouped.get(category) || [];
+  items.push(post);
+  grouped.set(category, items);
+}
+const categories = [...grouped.entries()]
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "zh-Hans-CN"))
+  .map(([name, items], index) => ({ name, items, id: `category-${index + 1}` }));
+
+const canonical = "https://www.macapphq.com/developer-picks";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "开发者自荐 Mac 应用",
+  description: "浏览由开发者提交、MacAppHQ 编辑整理的 Mac 应用。",
+  url: canonical,
+  inLanguage: "zh-CN",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `https://www.macapphq.com/article/${encodeURIComponent(post.data.urlSlug)}`,
+      name: post.data.title
+    }))
+  }
+};
+---
+
+<BaseLayout
+  title="开发者自荐 Mac 应用 | MacAppHQ"
+  description="按分类浏览开发者提交、MacAppHQ 编辑整理的 Mac 应用，了解功能、价格和适用场景。"
+  canonical={canonical}
+  structuredData={schema}
+>
+  <header class="developer-intro glass">
+    <div>
+      <h1>开发者自荐</h1>
+      <p>发现开发者提交、经编辑整理的 Mac 应用。了解它们的功能、价格和适用场景。</p>
+      <span>{posts.length} 篇文章 · {categories.length} 个分类</span>
+    </div>
+    <a class="developer-submit" href="/submit">提交你的产品 <span aria-hidden="true">→</span></a>
+  </header>
+
+  <nav class="developer-categories" aria-label="浏览自荐应用分类">
+    <h2>按分类浏览</h2>
+    <div class="developer-categories__list">
+    <a class="pill pill--active" href="#all" aria-current="true">全部 <span>({posts.length})</span></a>
+    {categories.map(({ name, items, id }) => <a class="pill" href={`#${id}`}>{name} <span>({items.length})</span></a>)}
+    </div>
+  </nav>
+
+  {categories.map(({ name, items, id }) => (
+    <section class="developer-section" id={id} aria-labelledby={`${id}-title`}>
+      <div class="developer-section__heading">
+        <h2 id={`${id}-title`}>{name}</h2>
+        <span>{items.length} 篇</span>
+      </div>
+      <div class="grid">
+        {items.slice(0, 6).map((post) => <PostCard post={post} headingTag="h3" showPrice hideSubmissionPrefix />)}
+      </div>
+      {items.length > 6 && (
+        <details class="developer-more">
+          <summary>查看全部 {items.length} 篇 <span aria-hidden="true">↓</span></summary>
+          <div class="grid">
+            {items.slice(6).map((post) => <PostCard post={post} headingTag="h3" showPrice hideSubmissionPrefix />)}
+          </div>
+        </details>
+      )}
+    </section>
+  ))}
+
+  {posts.length === 0 && <p>暂时没有自荐文章。</p>}
+</BaseLayout>
+
+<script>
+  const navigation = document.querySelector<HTMLElement>(".developer-categories");
+  const sections = document.querySelectorAll<HTMLElement>(".developer-section");
+
+  navigation?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>("a[href^='#']");
+    if (!link) return;
+    const selected = link.hash.slice(1);
+    if (selected !== "all" && !document.getElementById(selected)) return;
+    event.preventDefault();
+    for (const section of sections) {
+      section.hidden = selected !== "all" && section.id !== selected;
+    }
+    for (const item of navigation.querySelectorAll<HTMLAnchorElement>("a")) {
+      const active = item === link;
+      item.classList.toggle("pill--active", active);
+      if (active) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+  });
+</script>
+
+<style>
+  .developer-section[hidden] { display: none; }
+  .developer-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 40px 48px;
+    border-radius: 24px;
+    background: #f5f7fb;
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+  }
+  .developer-intro h1 { margin: 0 0 12px; color: #111827; font-size: clamp(32px, 4vw, 40px); line-height: 1.15; letter-spacing: -.03em; }
+  .developer-intro p { max-width: 40rem; margin: 0 0 16px; color: #475569; font-size: 16px; line-height: 1.75; }
+  .developer-intro div > span { color: #64748b; font-size: 14px; }
+  .developer-submit { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; border-radius: 12px; background: #1e293b; color: #fff; font-weight: 600; text-decoration: none; }
+  .developer-submit:hover { background: #334155; color: #fff; }
+  .developer-submit:focus-visible, .developer-more summary:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+  .developer-categories { display: flex; align-items: baseline; flex-wrap: wrap; gap: 16px 24px; margin: 40px 0 48px; }
+  .developer-categories h2 { margin: 0; color: #334155; font-size: 16px; line-height: 1.5; }
+  .developer-categories__list { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .developer-categories :global(.pill) { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+  .developer-section { margin: 0 0 64px; scroll-margin-top: 32px; }
+  .developer-section__heading { display: flex; align-items: baseline; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+  .developer-section__heading h2 { margin: 0; color: #111827; font-size: 24px; line-height: 1.25; }
+  .developer-section__heading span { color: #64748b; font-size: 14px; }
+  .developer-section :global(.grid) { gap: 24px; margin: 24px 0 0; }
+  .developer-section :global(.post-card) { border-color: #e2e8f0; border-radius: 16px; background: #fff; }
+  .developer-section :global(.post-card__body) { padding: 20px 24px 24px; }
+  .developer-section :global(.post-card__meta) { margin-bottom: 12px; }
+  .developer-section :global(.post-card__eyebrow) { display: none; }
+  .developer-section :global(.post-card__title) { min-height: 0; margin-bottom: 8px; color: #111827; font-size: 18px; font-weight: 700; line-height: 1.45; }
+  .developer-section :global(.post-card__desc) { order: 1; color: #475569; font-size: 14px; line-height: 1.7; }
+  .developer-section :global(.post-card__price) { order: 2; margin: auto 0 0; padding-top: 16px; color: #475569; font-size: 14px; line-height: 1.5; }
+  .developer-more { margin-top: 24px; }
+  .developer-more summary { cursor: pointer; width: fit-content; padding: 8px 0; color: #334155; font-size: 14px; font-weight: 600; }
+  .developer-more[open] .grid { margin-top: 16px; }
+  @media (max-width: 650px) {
+    .developer-intro { align-items: flex-start; flex-direction: column; gap: 24px; padding: 24px; }
+    .developer-categories { align-items: flex-start; flex-direction: column; gap: 12px; margin: 32px 0 40px; }
+    .developer-section { margin-bottom: 48px; }
+    .developer-section :global(.grid) { gap: 16px; }
+    .developer-section :global(.post-card__body) { padding: 16px 20px 20px; }
+  }
+</style>

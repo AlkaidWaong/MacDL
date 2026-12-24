@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "yanzhi-mac-player"
 title: "【开发者自荐】胭脂播放器：Mac 本地音视频播放、均衡器与 A-B 循环"
 date: "2026-11-27"

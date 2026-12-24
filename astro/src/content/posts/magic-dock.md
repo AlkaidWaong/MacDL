@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "magic-dock"
 title: "【开发者自荐】Magic Dock：在 Mac Dock 中放入小组件、主题和工作区"
 date: "2026-12-10"

@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "kilobat"
 title: "【开发者自荐】Kilobat：连接手机热点时，查看并限制 Mac 应用流量"
 date: "2026-12-06"

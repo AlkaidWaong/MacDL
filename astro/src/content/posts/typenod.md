@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "typenod"
 title: "【开发者自荐】TypeNod：回外语邮件时，先看译文再插入"
 date: "2026-12-15"

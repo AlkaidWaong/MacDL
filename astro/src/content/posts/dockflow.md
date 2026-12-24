@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "dockflow"
 title: "【开发者自荐】DockFlow：打开多份文档时，直接从程序坞找到要看的窗口"
 date: "2026-12-23"

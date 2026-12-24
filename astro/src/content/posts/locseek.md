@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "locseek"
 title: "【开发者自荐】Locseek：记得文件名，却忘了放在哪个文件夹"
 date: "2026-12-20"

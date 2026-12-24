@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "xicoclean-for-mac"
 title: "【开发者自荐】XicoClean：Mac 清理、空间分析与应用卸载怎么选"
 date: "2026-11-27"

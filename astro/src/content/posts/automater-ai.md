@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "automater-ai"
 title: "【开发者自荐】AUTOMATER.ai：在菜单栏查看 AI 编程会话、等待提醒和用量"
 date: "2026-12-01"

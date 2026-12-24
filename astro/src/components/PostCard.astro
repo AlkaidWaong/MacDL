@@ -8,6 +8,8 @@ type Props = {
   post: CollectionEntry<"posts">;
   showDescription?: boolean;
   showMeta?: boolean;
+  showPrice?: boolean;
+  hideSubmissionPrefix?: boolean;
   showBadge?: boolean;
   badgeText?: string;
   headingTag?: "h2" | "h3";
@@ -19,6 +21,8 @@ const {
   post,
   showDescription = true,
   showMeta = true,
+  showPrice = false,
+  hideSubmissionPrefix = false,
   showBadge = false,
   badgeText,
   headingTag = "h2",
@@ -28,6 +32,7 @@ const {
 const url = `/article/${post.data.urlSlug}`;
 const categories = post.data.categories ?? [];
 const title = post.data.title ?? "";
+const displayTitle = hideSubmissionPrefix ? title.replace(/^【开发者自荐】\s*/, "") : title;
 const primary = categories[0] ?? "";
 const preview = post.data.quickTake?.trim() || post.data.description?.trim() || "";
 const body = (post as unknown as { body?: string }).body ?? "";
@@ -72,7 +77,8 @@ const coverMetadata = coverSrc
           </time>
         </div>
       ) : null}
-      <TitleTag class="post-card__title">{title}</TitleTag>
+      <TitleTag class="post-card__title">{displayTitle}</TitleTag>
+      {showPrice ? <p class="post-card__price">{post.data.price || "价格见详情"}</p> : null}
       {showDescription ? (
         preview ? (
           <p class="post-card__desc">{preview}</p>

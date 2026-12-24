@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "macpilot"
 title: "【开发者自荐】MacPilot 18：在一个窗口调整访达、程序坞和截图设置"
 date: "2026-12-15"

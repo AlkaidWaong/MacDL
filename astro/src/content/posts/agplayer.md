@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "agplayer"
 title: "【开发者自荐】AgPlayer：在 Mac 上找段落、分离伴奏和录翻唱"
 date: "2026-12-15"

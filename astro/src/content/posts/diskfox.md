@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "diskfox"
 title: "【开发者自荐】DiskFox：追踪 Mac 磁盘空间是什么时候被占满的"
 date: "2026-12-15"

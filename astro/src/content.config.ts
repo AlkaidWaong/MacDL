@@ -56,6 +56,7 @@ const posts = defineCollection({
       .optional(),
     categories: z.array(z.string().min(1)).default([]),
     tags: z.array(z.string().min(1)).default([]),
+    developerSubmitted: z.boolean().default(false),
     featured: z.boolean().optional(),
     featuredRank: z.number().optional(),
     aliases: z.array(z.string().min(1)).optional(),

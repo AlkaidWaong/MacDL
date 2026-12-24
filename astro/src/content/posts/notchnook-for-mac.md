@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "notchnook-for-mac"
 title: "NotchNook for Mac：把刘海变成音乐、日历、文件与 AI 工具入口"
 date: "2026-11-04"

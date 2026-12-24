@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "doview"
 title: "【开发者自荐】DoView：在 Mac 上直接打开压缩图集和漫画"
 date: "2026-12-20"

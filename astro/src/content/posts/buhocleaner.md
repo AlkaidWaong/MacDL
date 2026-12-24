@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "buhocleaner"
 title: "【开发者自荐】BuhoCleaner：Mac 清理、应用卸载与系统监控工具"
 date: "2026-12-04"

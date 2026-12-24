@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "desktop-goods"
 title: "【开发者自荐】Desktop Goods：11 款 Mac 菜单栏小工具"
 date: "2026-11-30"

@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "shiguang"
 title: "【开发者自荐】拾光 Shiguang：在 Mac 上看图、压缩与修饰照片"
 date: "2026-12-10"

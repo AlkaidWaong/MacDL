@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "snix"
 title: "【开发者自荐】Snix：Mac 截图、PDF 标注与个人信息遮盖"
 date: "2026-12-10"

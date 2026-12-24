@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "seedance3ai"
 title: "【开发者自荐】Seedance3ai：提供首尾帧与多参考图入口的视频生成网站"
 date: "2026-12-10"

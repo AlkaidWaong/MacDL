@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "buholaunchpad"
 title: "【开发者自荐】BuhoLaunchpad：在 macOS 26 和 27 上按熟悉的位置找应用"
 date: "2026-12-15"

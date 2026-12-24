@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "brimlight"
 title: "【开发者自荐】Brimlight：给 Mac 菜单栏加上动态主题、宠物和圣诞装饰"
 date: "2026-11-30"

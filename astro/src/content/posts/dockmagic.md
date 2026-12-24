@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "dockmagic"
 title: "【开发者自荐】DockMagic：把截图、日历和系统状态放进 Mac 的第二条 Dock"
 seoTitle: "DockMagic 介绍：Mac 小组件 Dock、截图录屏与系统监控"

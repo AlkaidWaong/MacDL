@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "macoscleaner"
 title: "【开发者自荐】MacOSCleaner：清理 Mac 缓存、Xcode 与 Docker 数据"
 date: "2026-11-30"

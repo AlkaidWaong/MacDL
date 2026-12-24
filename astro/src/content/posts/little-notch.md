@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "little-notch"
 title: "【开发者自荐】Little Notch：在 Mac 刘海查看音乐、文件和 AI 编程状态"
 date: "2026-12-02"

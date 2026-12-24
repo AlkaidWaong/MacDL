@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "vostlinx"
 title: "【开发者自荐】Vostlinx：在 Mac 画布上整理和连接本地文件"
 date: "2026-12-07"

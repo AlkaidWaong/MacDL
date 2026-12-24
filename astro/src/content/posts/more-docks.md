@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "more-docks"
 title: "【开发者自荐】More Docks：在当前显示器找窗口，不必横跨整个桌面"
 date: "2026-12-20"

@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "lingofy-stream"
 title: "【开发者自荐】Lingofy Stream：在 Mac 上给视频配音，译错一句就重做一句"
 date: "2026-12-15"

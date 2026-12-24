@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "padwire"
 title: "【开发者自荐】Padwire：用 iPad 给 Mac mini 接上一块随手可用的屏幕"
 seoTitle: "Padwire 介绍：用 iPad 作 Mac mini 显示器，USB 自动连接随航"

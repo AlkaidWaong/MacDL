@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "metrix-bar"
 title: "【开发者自荐】Metrix.Bar：把实时看板和自定义工具放到 Mac 菜单栏"
 date: "2026-12-02"

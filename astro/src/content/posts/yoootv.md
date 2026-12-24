@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "yoootv"
 title: "【开发者自荐】YoooTV：在 Mac 上把 YouTube 收藏整理成自己的视频库"
 date: "2026-12-15"

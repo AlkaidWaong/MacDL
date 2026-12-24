@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "jiangbi"
 title: "【开发者自荐】讲笔：录 Mac 教程时，把讲稿放在操作画面旁边"
 date: "2026-12-20"

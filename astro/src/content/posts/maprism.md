@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "maprism"
 title: "【开发者自荐】Maprism：在 Mac 上用思维导图和大纲整理想法"
 date: "2026-12-10"

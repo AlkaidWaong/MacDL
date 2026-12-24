@@ -1,4 +1,5 @@
 ---
+developerSubmitted: true
 urlSlug: "sayakacleaner"
 title: "【开发者自荐】SayakaCleaner：先查看缓存和构建产物，再整理 Mac 磁盘"
 seoTitle: "SayakaCleaner 介绍：Mac 磁盘清理、Xcode 缓存与空间分析"
